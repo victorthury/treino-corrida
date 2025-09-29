@@ -13,6 +13,22 @@
     <div class="container py-4">
       <h1 class="text-center mb-4">Montar Treino de Corrida</h1>
 
+      <!-- Seletor global de unidade -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Configuração do Treino</h5>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Unidade do treino</label>
+              <select class="form-select" id="unidadeTreino">
+                <option value="min">Minutos</option>
+                <option value="m">Metros</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Formulário para adicionar blocos -->
       <div class="card shadow-sm mb-4">
         <div class="card-body">
@@ -38,21 +54,22 @@
 
             <!-- Atividade simples -->
             <div class="col-md-3 bloco-simples">
+              <label class="form-label" id="labelDuracao">Duração (min)</label>
+              <input
+                type="number"
+                class="form-control"
+                id="duracaoBloco"
+                min="0.001"
+                step="0.001"
+              />
+            </div>
+            <div class="col-md-3 bloco-simples">
               <label class="form-label">Descrição</label>
               <input
                 type="text"
                 class="form-control"
                 id="descricaoBloco"
                 placeholder="Ex: Caminhada"
-              />
-            </div>
-            <div class="col-md-3 bloco-simples">
-              <label class="form-label">Duração (min)</label>
-              <input
-                type="number"
-                class="form-control"
-                id="duracaoBloco"
-                min="1"
               />
             </div>
 
@@ -67,8 +84,16 @@
               />
             </div>
             <div class="col-md-2 bloco-alternado d-none">
-              <label class="form-label">Duração 1 (min)</label>
-              <input type="number" class="form-control" id="duracao1" min="1" />
+              <label class="form-label" id="labelDuracao1"
+                >Duração 1 (min)</label
+              >
+              <input
+                type="number"
+                class="form-control"
+                id="duracao1"
+                min="0.001"
+                step="0.001"
+              />
             </div>
             <div class="col-md-3 bloco-alternado d-none">
               <label class="form-label">Atividade 2</label>
@@ -80,8 +105,16 @@
               />
             </div>
             <div class="col-md-2 bloco-alternado d-none">
-              <label class="form-label">Duração 2 (min)</label>
-              <input type="number" class="form-control" id="duracao2" min="1" />
+              <label class="form-label" id="labelDuracao2"
+                >Duração 2 (min)</label
+              >
+              <input
+                type="number"
+                class="form-control"
+                id="duracao2"
+                min="0.001"
+                step="0.001"
+              />
             </div>
 
             <div class="col-md-2">
@@ -113,15 +146,15 @@
               <tr>
                 <th>Bloco</th>
                 <th>Descrição</th>
-                <th>Início (min)</th>
-                <th>Fim (min)</th>
+                <th>Início</th>
+                <th>Fim</th>
               </tr>
             </thead>
             <tbody></tbody>
             <tfoot>
               <tr class="table-secondary">
                 <td colspan="3" class="text-end fw-bold">Fim do treino</td>
-                <td id="fimTreino" class="fw-bold">0</td>
+                <td id="fimTreino">0</td>
               </tr>
             </tfoot>
           </table>
