@@ -41,13 +41,14 @@
                 <option value="alternado">Alternado</option>
               </select>
             </div>
+
             <div class="col-md-3">
               <label class="form-label">Nome do Bloco</label>
               <input
                 type="text"
                 class="form-control"
                 id="nomeBloco"
-                placeholder="Ex: Pré-aquecimento"
+                placeholder="Ex: Aquecimento"
                 required
               />
             </div>
@@ -63,19 +64,20 @@
                 step="0.001"
               />
             </div>
+
             <div class="col-md-3 bloco-simples">
-              <label class="form-label">Descrição</label>
-              <input
-                type="text"
-                class="form-control"
-                id="descricaoBloco"
-                placeholder="Ex: Caminhada"
-              />
+              <label class="form-label">Velocidade (km/h)</label>
+              <select class="form-select" id="velocidadeBloco"></select>
+            </div>
+
+            <div class="col-md-3 bloco-simples">
+              <label class="form-label">Inclinação (%)</label>
+              <select class="form-select" id="inclinacaoBloco"></select>
             </div>
 
             <!-- Atividade alternada -->
             <div class="col-md-3 bloco-alternado d-none">
-              <label class="form-label">Atividade 1</label>
+              <label class="form-label">Atividade 1 - Nome</label>
               <input
                 type="text"
                 class="form-control"
@@ -83,6 +85,7 @@
                 placeholder="Ex: Corrida"
               />
             </div>
+
             <div class="col-md-2 bloco-alternado d-none">
               <label class="form-label" id="labelDuracao1"
                 >Duração 1 (min)</label
@@ -95,8 +98,25 @@
                 step="0.001"
               />
             </div>
+
+            <div class="col-md-2 bloco-alternado d-none">
+              <label class="form-label">Velocidade 1 (km/h)</label>
+              <select
+                class="form-select bloco-alternado d-none"
+                id="velocidade1"
+              ></select>
+            </div>
+
+            <div class="col-md-2 bloco-alternado d-none">
+              <label class="form-label">Inclinação 1 (%)</label>
+              <select
+                class="form-select bloco-alternado d-none"
+                id="inclinacao1"
+              ></select>
+            </div>
+
             <div class="col-md-3 bloco-alternado d-none">
-              <label class="form-label">Atividade 2</label>
+              <label class="form-label">Atividade 2 - Nome</label>
               <input
                 type="text"
                 class="form-control"
@@ -104,6 +124,7 @@
                 placeholder="Ex: Caminhada"
               />
             </div>
+
             <div class="col-md-2 bloco-alternado d-none">
               <label class="form-label" id="labelDuracao2"
                 >Duração 2 (min)</label
@@ -115,6 +136,22 @@
                 min="0.001"
                 step="0.001"
               />
+            </div>
+
+            <div class="col-md-2 bloco-alternado d-none">
+              <label class="form-label">Velocidade 2 (km/h)</label>
+              <select
+                class="form-select bloco-alternado d-none"
+                id="velocidade2"
+              ></select>
+            </div>
+
+            <div class="col-md-2 bloco-alternado d-none">
+              <label class="form-label">Inclinação 2 (%)</label>
+              <select
+                class="form-select bloco-alternado d-none"
+                id="inclinacao2"
+              ></select>
             </div>
 
             <div class="col-md-2">
@@ -147,17 +184,19 @@
                 <th>Bloco</th>
                 <th>Descrição</th>
                 <th>Início</th>
-                <th>Fim</th>
               </tr>
             </thead>
             <tbody></tbody>
             <tfoot>
               <tr class="table-secondary">
-                <td colspan="3" class="text-end fw-bold">Fim do treino</td>
+                <td colspan="2" class="text-end fw-bold">Fim do treino</td>
                 <td id="fimTreino">0</td>
               </tr>
             </tfoot>
           </table>
+          <button id="limparTreino" class="btn btn-danger mt-3">
+            Limpar treino
+          </button>
         </div>
       </div>
     </div>
